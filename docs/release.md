@@ -17,6 +17,11 @@ Before starting the release, verify:
 ## Checklist
 
 * [ ] Cut `release-1.${Y}` branch from `main`
+* [ ] Create and push an annotated `v1.${Y+1}.0-alpha.0` tag on the commit
+on `main` from which the release branch was cut (for example,
+`v1.9.0-alpha.0` after cutting `release-1.8`). This gives `git describe` a
+version baseline for the next development cycle. Alpha and beta tags do not
+trigger the release workflow.
 * [ ] Record the corresponding KubeVirt minor release and verify the latest
 published stable patch for that minor in the [KubeVirt
 releases](https://github.com/kubevirt/kubevirt/releases). On the new branch,
