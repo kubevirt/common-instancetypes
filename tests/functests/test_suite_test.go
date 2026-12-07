@@ -48,6 +48,7 @@ const (
 	defaultOL8ContainerDisk                = "registry:5000/oraclelinux:8.10"
 	defaultOL9ContainerDisk                = "registry:5000/oraclelinux:9.5"
 	defaultOL10ContainerDisk               = "registry:5000/oraclelinux:10.1"
+	defaultSLES12ContainerDisk             = "registry:5000/sles12-container-disk:latest"
 	defaultSLES15SP5ContainerDisk          = "registry:5000/sles15sp5-container-disk:latest"
 	defaultSLES15SP6ContainerDisk          = "registry:5000/sles15sp6-container-disk:latest"
 	defaultSLES15SP7ContainerDisk          = "registry:5000/sles15sp7-container-disk:latest"
@@ -109,6 +110,7 @@ var (
 	openSUSETumbleweedContainerDisk string
 	openSUSELeap15ContainerDisk     string
 	openSUSELeap16ContainerDisk     string
+	sles12ContainerDisk             string
 	sles15SP5ContainerDisk          string
 	sles15SP6ContainerDisk          string
 	sles15SP7ContainerDisk          string
@@ -180,6 +182,8 @@ func init() {
 		defaultOL9ContainerDisk, "Oracle Linux 9 container disk used by function tests")
 	flag.StringVar(&ol10ContainerDisk, "ol-10-container-disk",
 		defaultOL10ContainerDisk, "Oracle Linux 10 container disk used by function tests")
+	flag.StringVar(&sles12ContainerDisk, "sles12-container-disk",
+		defaultSLES12ContainerDisk, "SLES 12 container disk used by functional tests")
 	flag.StringVar(&sles15SP5ContainerDisk, "sles15sp5-container-disk",
 		defaultSLES15SP5ContainerDisk, "SLES 15 SP 5 container disk used by functional tests")
 	flag.StringVar(&sles15SP6ContainerDisk, "sles15sp6-container-disk",
