@@ -115,7 +115,7 @@ Ask only if not inferable from “like `debian`” / “like `windows.2k25`” o
 | **Boot functest** | yes/no; container image; SSH user (Linux) or Windows checks               |
 | **Architectures** | `amd64`, `arm64`, `s390x` (multi-arch → separate dirs or arch components) |
 
-Skip boot functests unless the user wants them **and** a container disk exists in CI (often `registry:5000/...` for Windows/RHEL).
+Before adding a boot functest, check [Guest boot functests](./docs/contributing.md#guest-boot-functests).
 
 ### Copy-from templates
 
@@ -172,16 +172,7 @@ Also add `- ./<dir>` to the parent `resources:` list:
 
 ### Boot functests (optional, manual wiring)
 
-Only when a boot test is requested and a container disk is available. Edit **two** files:
-
-1. `tests/functests/test_suite_test.go` — `default*ContainerDisk` const, package var, `flag.StringVar` in `init()`
-2. `tests/functests/instancetype_test.go` — one `Entry(...)` in `DescribeTable("a Linux guest with"` or `"a Windows guest with"`
-
-Entry shape: `containerDisk`, `instancetype` (e.g. `u1.small`, `u1.nano`), `map[string]string` arch → preference name, `[]testFn` (e.g. `expectSSHToRunCommandOnLinux("cloud-user")`, `expectGuestAgentToBeConnected`).
-
-Match naming/style of the nearest existing `Entry` (Fedora, Debian, Windows 2k25, etc.). Custom images often use `registry:5000/...`; public Linux images often use `quay.io/containerdisks/...`.
-
-Upstream sometimes splits preference and functest into two commits; either order is fine if `make` passes.
+See [Guest boot functests](./docs/contributing.md#guest-boot-functests) for when to add one, image availability, wiring, CI lanes and validation.
 
 ### Agent workflow (end-to-end)
 
@@ -194,7 +185,7 @@ make generate validate test readme
 make test-lint   # if Go tests changed
 ```
 
-4. If functests were added and a cluster is available: `make cluster-sync && make cluster-functest` (slow; user may run this).
+4. If boot functests were added and a cluster is available: `make cluster-sync`, then a focused `make cluster-functest` (see [Guest boot functests](./docs/contributing.md#guest-boot-functests); slow; user may run this).
 5. Before PR: `make check-tree-clean`.
 
 ### When not to add functests
@@ -209,6 +200,10 @@ make test-lint   # if Go tests changed
 2. Run `make generate validate test`.
 3. If resources were added, removed, or renamed: `make readme`.
 4. Before opening a PR: `make check-tree-clean`.
+
+## Commits & Commit Messages
+
+See [Commits & Commit Messages](./docs/contributing.md#commits--commit-messages) for how to split work into commits and write commit messages.
 
 ## Pull requests
 
@@ -230,6 +225,7 @@ Use [.github/PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md): desc
 | ------------------ | ------------------------------------------------------------------------------------------------------ |
 | Add a VM size      | `instancetypes/<series>/`, then `make readme`                                                          |
 | Add OS preference  | [Adding a preference](#adding-a-preference); copy `preferences/debian/` or `preferences/windows/2k25/` |
+| Add boot functest  | [Guest boot functests](./docs/contributing.md#guest-boot-functests); `tests/functests/`                |
 | Label semantics    | [docs/labels.md](./docs/labels.md)                                                                     |
 | Makefile targets   | [DEVELOPMENT.md](./DEVELOPMENT.md), [Makefile](./Makefile)                                             |
 | Install to cluster | `kustomize build \| kubectl apply -f -` (see DEVELOPMENT.md)                                           |
