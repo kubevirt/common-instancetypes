@@ -229,6 +229,13 @@ make test-lint   # if Go tests changed
 3. If resources were added, removed, or renamed: `make readme`.
 4. Before opening a PR: `make check-tree-clean`.
 
+## Commits & Commit Messages
+
+- Give each distinct piece of work its own small commit that stands on its own; for example, a new preference and its boot functest can be separate commits. Fold review fixes into the commit they correct instead of stacking fixup-only commits.
+- Start the subject with a Conventional Commit type and optional scope, as in this repository's history: `docs:`, `feat(preference):`, `fix(hack):`, `test:`.
+- When a commit resolves a GitHub issue, add `Fixes #<id>` or `Closes #<id>` to the message.
+- Keep the subject brief and specific, and use the body to explain what changed and why.
+
 ## Pull requests
 
 Use [.github/PULL_REQUEST_TEMPLATE.md](./.github/PULL_REQUEST_TEMPLATE.md): describe what/why, link issues, fill the `release-note` block (`NONE` if not needed).
